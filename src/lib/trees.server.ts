@@ -1,4 +1,4 @@
-import { getRequestIP } from "@tanstack/react-start/server";
+import { getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { fitMessage, type Occasion } from "./tree-options";
 
@@ -52,7 +52,8 @@ export function rateLimited(action: keyof typeof LIMITS, ip?: string): boolean {
 
 function clientIp(): string {
   try {
-    return getRequestIP({ xForwardedFor: true }) ?? "unknown";
+    // Netlify sets this header itself, so visitors cannot fake it.
+    return getRequestHeader("x-nf-client-connection-ip") ?? getRequestIP() ?? "unknown";
   } catch {
     return "unknown";
   }
