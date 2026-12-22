@@ -52,8 +52,8 @@ export function rateLimited(action: keyof typeof LIMITS, ip?: string): boolean {
 
 function clientIp(): string {
   try {
-    // Netlify sets this header itself, so visitors cannot fake it.
-    return getRequestHeader("x-nf-client-connection-ip") ?? getRequestIP() ?? "unknown";
+    // Cloudflare sets this header itself, so visitors cannot fake it.
+    return getRequestHeader("cf-connecting-ip") ?? getRequestIP() ?? "unknown";
   } catch {
     return "unknown";
   }
