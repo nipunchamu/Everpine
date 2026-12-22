@@ -335,3 +335,14 @@
   .reveal { opacity: 1 !important; transform: none !important; }
   .reveal-image { opacity: 1 !important; clip-path: inset(0 0 0 0 round 999px 999px 1.5rem 1.5rem) !important; }
 }
+/* Lighter effects on phones and tablets, so scrolling stays smooth. */
+@media (max-width: 767px), (pointer: coarse) {
+  .glass, .panel, .lp-glass, .lp-panel, [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .animate-mist, .animate-rays { display: none !important; }
+  .animate-drift, .animate-glow { animation: none !important; }
+  [class*="blur-["] { filter: none !important; opacity: 0.35; }
+  .animate-swirl { filter: none !important; }
+}
