@@ -262,7 +262,7 @@ export function MusicControl() {
   return (
     <div
       data-music-control
-      className="glass fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-full p-1 shadow-(--shadow-deep) sm:right-6 sm:bottom-6"
+      className="glass fixed right-4 bottom-20 z-50 flex items-center gap-1 rounded-full p-1 shadow-(--shadow-deep) sm:right-6 sm:bottom-20"
     >
       <button
         type="button"
