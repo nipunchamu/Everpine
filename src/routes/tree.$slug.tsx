@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Loader2, Lock, MailOpen, Palette, Plus, Share2, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { ShareTree } from "@/components/ShareTree";
 import { CopyField, Logo } from "@/components/SiteChrome";
 import { OrnamentIcon, TreeArt } from "@/components/TreeArt";
 import { Button } from "@/components/ui/button";
@@ -447,6 +448,15 @@ function TreePage() {
               </DialogTitle>
             </DialogHeader>
             <div className="space-y-5">
+              <ShareTree
+                url={`${origin}/tree/${slug}`}
+                ownerName={tree.ownerName}
+                background={tree.background}
+                treeStyle={tree.treeStyle}
+                topper={tree.topper}
+                lightColor={tree.lightColor}
+                ornaments={tree.ornaments.map((o) => ({ id: o.id, slot: o.slot, kind: o.kind, color: o.color, label: o.fromName, name: o.fromName }))}
+              />
               <CopyField label="Share link" value={`${origin}/tree/${slug}`} />
               {tree.ornaments.length === 0 ? (
                 <p className="text-sm text-white/65">No ornaments yet.</p>

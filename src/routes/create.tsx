@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { ShareTree } from "@/components/ShareTree";
 import { CopyField } from "@/components/SiteChrome";
 import { TreeArt } from "@/components/TreeArt";
 import { TopperGraphic } from "@/components/Toppers";
@@ -196,6 +197,14 @@ function CreatePage() {
           </div>
           <h1 className="font-display mt-3 text-4xl text-ivory">Your tree is ready</h1>
           <div className="mt-6 space-y-4">
+            <ShareTree
+              url={`${done.origin}/tree/${done.slug}`}
+              ownerName={name.trim()}
+              background={background}
+              treeStyle={treeStyle}
+              topper={topper}
+              lightColor={lightColor}
+            />
             <CopyField label="Share link" value={`${done.origin}/tree/${done.slug}`} />
             <CopyField
               label="Private owner link"
