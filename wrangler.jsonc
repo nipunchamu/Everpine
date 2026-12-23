@@ -1,0 +1,6 @@
+{
+  "name": "everpine-wishes",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"]
+}
